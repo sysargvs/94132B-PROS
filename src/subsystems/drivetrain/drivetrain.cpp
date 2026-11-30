@@ -26,7 +26,7 @@ Drivetrain::Drivetrain()
               &steerCurve) {}
 
 void Drivetrain::drive(pros::Controller& controller, bool toggled) {
-  int throttle = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
-  int steer = controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);
+  int throttle = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y)*1;
+  int steer = controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X)*0.9;
   chassis.curvature((toggled ? -1 : 1) *throttle, steer);
 }
